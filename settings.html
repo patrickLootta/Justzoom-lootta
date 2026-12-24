@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Justzoom-lootta</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { width: 250px; margin: 0; padding: 14px; font: 14px system-ui, sans-serif; }
+  header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; font-weight: 600; }
+  header img { width: 36px; height: 36px; border-radius: 8px; background: #fff; }
+  .row { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; }
+  output { font-variant-numeric: tabular-nums; font-weight: 600; }
+  input[type=range] { width: 100%; margin: 6px 0 0; accent-color: #8a6f68; }
+  button, select { font: inherit; padding: 4px 10px; }
+  button { width: 100%; margin-top: 8px; }
+  #note { margin: 10px 0 0; font-size: 12px; opacity: .75; }
+</style>
+<header><img src="icons/128.png" alt="">Justzoom-lootta</header>
+
+<label class="row" for="speed">Speed <output id="speedOut"></output></label>
+<input id="speed" type="range" min="0.25" max="3" step="0.25">
+
+<section id="zoomBox">
+<label class="row" for="zoom">Zoom this page <output id="zoomOut"></output></label>
+<input id="zoom" type="range" min="100" max="400" step="5">
+<button id="reset">Reset to 100%</button>
+</section>
+
+<div class="row">
+  <label for="key">Zoom with</label>
+  <select id="key">
+    <option value="Alt">Alt + wheel</option>
+    <option value="Shift">Shift + wheel</option>
+  </select>
+</div>
+<p id="note" hidden>Zoom can't run on this page. Refresh it, or try a normal website.</p>
+<script src="settings.js"></script>
+</html>
