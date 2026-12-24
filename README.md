@@ -2,17 +2,24 @@
 
 # Justzoom-lootta
 
-Zoom any web page with **Alt + mouse wheel**, like a laptop touchpad pinch.
-The page is magnified around the cursor and its layout doesn't change, unlike Ctrl + wheel.
+Zoom and move around any web page with a normal mouse.
 
-Works in Edge, Chrome and other Chromium browsers (version 118 or newer). Firefox is not supported.
+| Do this | To |
+|---|---|
+| **Alt + mouse wheel** | Zoom in and out around the cursor, from 100% to 400% |
+| **Shift + hold right-click, then drag** | Move the page, like Photoshop's hand |
+| **Mouse wheel** | Scroll as usual, also while zoomed |
+
+The page is magnified without changing its layout, unlike Ctrl + wheel.
+
+Works in Edge, Chrome and other Chromium browsers (version 121 or newer). Firefox is not supported.
 
 ## Install
 
-1. Download this repository and keep the folder somewhere permanent.
+1. Click **Code > Download ZIP** and extract it. Keep the folder: the browser runs the extension from it.
 2. Open `edge://extensions` or `chrome://extensions`.
 3. Turn on **Developer mode**.
-4. Click **Load unpacked** and choose the folder.
+4. Click **Load unpacked** and choose the folder that has `manifest.json` inside.
 5. Refresh any tabs that were already open.
 
 ## Settings
@@ -20,19 +27,15 @@ Works in Edge, Chrome and other Chromium browsers (version 118 or newer). Firefo
 Click the extension icon to change:
 
 - **Speed:** 0.25x to 3x
-- **Zoom this page:** 100% to 400%, with a reset button
+- **Zoom this page:** a slider and a reset button
 - **Zoom with:** Alt or Shift
 
-## The "started debugging this browser" bar
+## Limits
 
-Extensions can only reach the browser's real pinch zoom through the `debugger`
-permission, so the browser shows this bar while you zoom. It goes away about a
-minute after the last zoom. The extension uses the permission only to set the
-zoom level.
-
-Starting the browser with `--silent-debugger-extension-api` hides the bar, but it
-hides it for every extension, so use it only if you trust all of them.
+- It can't run on browser pages such as `edge://settings`, or in the extension stores.
+- It doesn't zoom full-screen video.
+- On some sites, menus opened while zoomed in may appear a little out of place. Zoom out to fix it.
 
 ## Privacy
 
-Nothing is collected or sent. Only your speed and key choice are saved, on your computer.
+Nothing is collected or sent. The only permission is `storage`, which saves your speed and key choice on your computer.
